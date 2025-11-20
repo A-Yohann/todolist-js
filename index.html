@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestionnaire de tâches</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Gestionnaire de tâches</h1>
+
+    <div id="task-form">
+        <input type="text" id="task-name" placeholder="Nom de la tâche">
+        <input type="date" id="task-date">
+        <button id="add-task">Créer la tâche</button>
+        <p id="error-message" class="error"></p>
+    </div>
+
+    <h2>Tâches en cours</h2>
+    <ul id="todo-list"></ul>
+
+    <h2>Tâches complétées</h2>
+    <ul id="done-list"></ul>
+
+<script src="script.js"></script>
+</body>
+</html>

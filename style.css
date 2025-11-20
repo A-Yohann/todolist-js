@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+input {
+    padding: 5px;
+    margin-right: 5px;
+}
+
+button {
+    padding: 5px 10px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+.task-name {
+    flex: 1;
+}
+
+.error {
+    color: red;
+}
+
+.date {
+    margin-left: 10px;
+    font-weight: bold;
+}
+.date.past { color: red; }
+.date.today { color: orange; }
+.date.future { color: green; }
+
+button {
+    margin-left: 5px;
+}
