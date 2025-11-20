@@ -1,13 +1,17 @@
+// Récupération des éléments du DOM
 const taskNameInput = document.getElementById('task-name');
 const taskDateInput = document.getElementById('task-date');
 const addTaskButton = document.getElementById('add-task');
 const todoList = document.getElementById('todo-list');
 const doneList = document.getElementById('done-list');
+const deletedList = document.getElementById('deleted-list');
 const errorMessage = document.getElementById('error-message');
 
-let tasks = []; 
+// Tableaux pour stocker les tâches
+let tasks = [];
+let deletedTasks = [];
 
-
+// Ajouter une tâche
 addTaskButton.addEventListener('click', () => {
     const name = taskNameInput.value.trim();
     const date = taskDateInput.value;
@@ -28,12 +32,13 @@ addTaskButton.addEventListener('click', () => {
     renderTasks();
 });
 
+// Afficher un message d'erreur quand aucun texte est saisie 
 function showError(msg) {
     errorMessage.textContent = msg;
     setTimeout(() => errorMessage.textContent = '', 3000);
 }
 
-
+// Créer une  tâche
 function createTaskElement(task) {
     const li = document.createElement('li');
 
@@ -56,33 +61,36 @@ function createTaskElement(task) {
     li.appendChild(nameSpan);
     li.appendChild(dateSpan);
 
+    // Bouton modifier la tache
     const editButton = document.createElement('button');
     editButton.textContent = 'Modifier';
-    editButton.addEventListener('click', () => editTask(task, li, nameSpan, dateSpan, editButton));
+    editButton.addEventListener('click', () => editTask(task, li));
+    li.appendChild(editButton);
 
+    // Bouton terminer et bouton en cours
     const toggleButton = document.createElement('button');
     toggleButton.textContent = task.completed ? 'En cours' : 'Terminé';
     toggleButton.addEventListener('click', () => {
         task.completed = !task.completed;
         renderTasks();
     });
+    li.appendChild(toggleButton);
 
+    // Bouton pour supprimer une tachee (déplace la tâche dans deletedTasks)
     const deleteButton = document.createElement('button');
     deleteButton.textContent = 'Supprimer';
     deleteButton.addEventListener('click', () => {
         tasks = tasks.filter(t => t !== task);
+        deletedTasks.push(task);
         renderTasks();
     });
-
-    li.appendChild(editButton);
-    li.appendChild(toggleButton);
     li.appendChild(deleteButton);
 
     return li;
 }
 
-
-function editTask(task, li, nameSpan, dateSpan, editButton) {
+// Modifier une tâche
+function editTask(task, li) {
     const input = document.createElement('input');
     input.type = 'text';
     input.value = task.name;
@@ -118,19 +126,26 @@ function editTask(task, li, nameSpan, dateSpan, editButton) {
     });
 }
 
-
+// Afficher toutes les tâches
 function renderTasks() {
     todoList.innerHTML = '';
     doneList.innerHTML = '';
+    deletedList.innerHTML = '';
 
     tasks.forEach(task => {
         const li = createTaskElement(task);
         if (task.completed) doneList.appendChild(li);
         else todoList.appendChild(li);
     });
+
+    deletedTasks.forEach(task => {
+        const li = document.createElement('li');
+        li.textContent = task.name + (task.date ? ` (${formatDate(new Date(task.date))})` : '');
+        deletedList.appendChild(li);
+    });
 }
 
-
+// date en jj/mm/aaaa
 function formatDate(date) {
     const d = date.getDate().toString().padStart(2, '0');
     const m = (date.getMonth() + 1).toString().padStart(2, '0');
